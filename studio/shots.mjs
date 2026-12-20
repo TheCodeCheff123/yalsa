@@ -23,4 +23,11 @@ export const SHOTS = {
   "casato": { ...cafe, seed: 4, ro: [-2.6, 1.15, 4.2], ta: [0.1, 0.8, -0.1], fillCol: teal, wallCol: [0.2, 0.2, 0.24] },
   "zaafaran": { ...cafe, seed: 9.5, ro: [0.3, 2.9, 5], ta: [-0.1, 0.62, 0], wallCol: [0.3, 0.13, 0.08] },
   "filli-abudhabi": { ...cafe, seed: 0.9, ro: [2.7, 0.75, 3.6], ta: [-0.1, 0.72, 0], aperture: 0.08, keyCol: amber },
+  "high-street": { ...arcade, seed: 8, ro: [-1.2, 1.2, 8.2], ta: [0.5, 2.5, 0], keyAmt: 0.9, fillAmt: 0.8, wallCol: [0.78, 0.66, 0.52], fillCol: teal },
+  "vendome": { ...arcade, seed: 9, ro: [0.9, 0.7, 6.2], ta: [-0.5, 2.8, -1], keyAmt: 1.3, fillAmt: 0.35, wallCol: [0.72, 0.62, 0.56] },
+  "legtaifiya": { ...sea, seed: 14, ro: [-2.4, 1.4, 6.8], ta: [1.2, 1.8, -9], keyCol: [0.45, 0.35, 0.9] },
+  "sports-dome": { ...padel, seed: 5, ro: [2.8, 2.4, 7.8], ta: [-0.8, 0.9, -2], wallCol: [0.24, 0.05, 0.16], keyCol: [0.8, 0.85, 1] },
+  "doha-oasis": { ...padel, seed: 6, ro: [-1.6, 0.6, 5.8], ta: [-0.3, 0.9, -1], wallCol: [0.03, 0.22, 0.4], keyCol: [0.5, 0.95, 0.9] },
+  "karaki": { ...cafe, seed: 6.3, ro: [-1.4, 2.1, 4.9], ta: [-0.1, 0.7, 0], wallCol: [0.14, 0.2, 0.26], fillCol: [0.3, 0.45, 1] },
+  "chapati-karak": { ...cafe, seed: 2.6, ro: [1.9, 1.1, 4.4], ta: [-0.1, 0.74, -0.1], wallCol: [0.4, 0.2, 0.08], keyCol: amber },
 };

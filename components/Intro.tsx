@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { T } from "@/lib/copy";
-import type { Locale } from "@/lib/venues";
+import { cityPath } from "@/lib/seo";
+import { CITIES, CITY_VIEW, type Locale } from "@/lib/venues";
 import { LangSwitch } from "./LangSwitch";
 
 /** The way in: an arcade at night. Entering walks the camera through the far arch and onto the map. */
@@ -37,6 +38,7 @@ export function Intro({ locale, setLocale, onEnter }: { locale: Locale; setLocal
         <p className="intro-line">{T.introLead[locale]} <em className="accent">{T.introAccent[locale]}</em></p>
         <p className="intro-body">{T.introBody[locale]}</p>
         <button ref={btn} className="btn-gold" onClick={enter}>{T.enter[locale]}<i className="ri-arrow-right-line rtl:-scale-x-100" aria-hidden="true" /></button>
+        <nav className="intro-cities" aria-label={T.city[locale]}>{CITIES.map((c) => <a key={c} href={cityPath(c, locale)}>{CITY_VIEW[c].name[locale]}</a>)}</nav>
       </div>
     </section>
   );

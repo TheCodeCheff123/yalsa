@@ -4,16 +4,16 @@ export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:30
 
 export const T = {
   brand: { en: "Yalsa", ar: "يلسة" },
-  title: { en: "Yalsa | Cool routes by day, long nights after", ar: "يلسة | برد النهار وسهر الليل" },
+  title: { en: "Yalsa | Places open late in Dubai, Abu Dhabi and Doha", ar: "يلسة | أماكن تسهر في دبي وأبوظبي والدوحة" },
   description: {
-    en: "Air-conditioned walks, floodlit night beaches, indoor padel and cafés open past midnight in Dubai and Abu Dhabi.",
-    ar: "ممرات مكيّفة وشواطئ ليلية مضاءة وبادل داخلي ومقاهٍ تسهر بعد منتصف الليل في دبي وأبوظبي.",
+    en: "Air-conditioned walks, floodlit night beaches, indoor padel and cafés open past midnight in Dubai, Abu Dhabi and Doha.",
+    ar: "ممرات مكيّفة وشواطئ ليلية مضاءة وبادل داخلي ومقاهٍ تسهر بعد منتصف الليل في دبي وأبوظبي والدوحة.",
   },
   introLead: { en: "Your cool,", ar: "بردك" },
   introAccent: { en: "your night out", ar: "وسهرتك" },
   introBody: {
-    en: "Cool walks, lit beaches and late karak across Dubai and Abu Dhabi.",
-    ar: "ممرات باردة وشواطئ مضاءة وكرك آخر الليل، في دبي وأبوظبي.",
+    en: "Cool walks, lit beaches and late karak in Dubai, Abu Dhabi and Doha.",
+    ar: "ممرات باردة وشواطئ مضاءة وكرك آخر الليل، في دبي وأبوظبي والدوحة.",
   },
   introMeaning: { en: "A friendly gathering, the Emirati way.", ar: "اليلسة: لمّة الربع، بلهجة أهل الدار." },
   enter: { en: "Step inside", ar: "تفضّل" },
@@ -39,6 +39,7 @@ export const T = {
   tip: { en: "Good to know", ar: "معلومة تفيدك" },
   walk: { en: "The walk", ar: "الممشى" },
   indicative: { en: "The line on the map is indicative.", ar: "الخط على الخريطة تقريبي." },
+  metresAir: { en: "m, cooled street", ar: "متر من الهواء البارد" },
   minutes: { en: "min walk", ar: "دقيقة مشي" },
   metres: { en: "m, all indoors", ar: "متر، كله داخلي" },
   ramadan: { en: "Hours change in Ramadan. Check before suhoor.", ar: "الأوقات تتغير في رمضان، تأكد قبل السحور." },
@@ -48,6 +49,32 @@ export const T = {
   toNight: { en: "Switch to summer night, 11:45 PM, 35°C", ar: "حوّل إلى ليلة صيف، ١١:٤٥ م، ٣٥°" },
   toPeak: { en: "Switch to peak heat, 2:30 PM, 46°C", ar: "حوّل إلى عزّ القايلة، ٢:٣٠ م، ٤٦°" },
   invite: { en: "Let’s go to", ar: "شرايك نروح" },
+  fullPage: { en: "Full page, with hours for the week", ar: "الصفحة الكاملة مع أوقات الأسبوع" },
+  tripTo: { en: "On the way to", ar: "دربك إلى" },
+  tripEnd: { en: "End the trip", ar: "إنهاء الرحلة" },
+  tripLocating: { en: "Finding where you are…", ar: "نحدد موقعك…" },
+  tripFinding: { en: "Finding your way…", ar: "ندوّر لك الدرب…" },
+  tripPrivacy: { en: "Your location goes to a routing service to work out the way. Yalsa does not store it.", ar: "موقعك يُرسل إلى خدمة المسارات لحساب الدرب، ويلسة ما تحفظه." },
+  tripDenied: { en: "Yalsa cannot see your location. Allow it for this site in your browser settings, then try again.", ar: "ما نقدر نشوف موقعك. اسمح للموقع من إعدادات المتصفح وجرّب مرة ثانية." },
+  tripLost: { en: "Your phone could not find its location. Step into the open and try again.", ar: "جوالك ما قدر يحدد موقعه. اطلع مكان مفتوح وجرّب مرة ثانية." },
+  tripFar: { en: "You are more than 150 km away. Come back here once you are in town.", ar: "أنت أبعد من ١٥٠ كم. ارجع لنا لما توصل المدينة." },
+  tripFailed: { en: "The route did not load. Check your connection and try again.", ar: "الدرب ما حمّل. تأكد من الإنترنت وجرّب مرة ثانية." },
+  tripArrived: { en: "You have arrived", ar: "وصلت" },
+  tripStrayed: { en: "Finding a new way…", ar: "ندوّر درب ثاني…" },
+  tripTraffic: { en: "without traffic", ar: "بدون حساب الزحمة" },
+  tripMode: { en: "How you are going", ar: "كيف بتروح" },
+  drive: { en: "Drive", ar: "بالسيارة" },
+  walkMode: { en: "Walk", ar: "مشي" },
+  tripStart: { en: "Start", ar: "ابدأ" },
+  tripFollowing: { en: "Following you", ar: "نتبعك" },
+  tripCentre: { en: "Back to me", ar: "ارجع لموقعي" },
+  tripSteps: { en: "Steps", ar: "الخطوات" },
+  tripGoogle: { en: "Open in Google Maps", ar: "افتح في خرائط جوجل" },
+  tripGoogleShort: { en: "Google Maps", ar: "خرائط جوجل" },
+  tripRetry: { en: "Try again", ar: "جرّب مرة ثانية" },
+  tripDone: { en: "Done", ar: "تم" },
+  tripCredit: { en: "Route by", ar: "المسار من" },
+  tripFix: { en: "Fix the map", ar: "صحّح الخريطة" },
   map: { en: "Map of places", ar: "خريطة الأماكن" },
 } satisfies Record<string, Text>;
 
@@ -79,7 +106,8 @@ export type Badge = { key: string; icon: string; text: string; tone: "cool" | "g
 /** The comfort pills: what matters before you leave the car. `short` is for cards, and skips parking that is no perk in the heat. */
 export function badges(v: Venue, l: Locale, short = false): Badge[] {
   const out: Badge[] = [];
-  if (v.route) out.push({ key: "ac", icon: "ri-snowflake-line", text: l === "ar" ? "١٠٠٪ مكيّف" : "100% AC link", tone: "cool" });
+  if (v.openAir) out.push({ key: "ac", icon: "ri-snowflake-line", text: l === "ar" ? "شارع مبرّد" : "Cooled street", tone: "cool" });
+  else if (v.route) out.push({ key: "ac", icon: "ri-snowflake-line", text: l === "ar" ? "١٠٠٪ مكيّف" : "100% AC link", tone: "cool" });
   else if (v.ac) out.push({ key: "ac", icon: "ri-snowflake-line", text: l === "ar" ? "مكيّف" : "Air-conditioned", tone: "cool" });
   if (v.lifeguard) out.push({ key: "guard", icon: "ri-lifebuoy-line", text: l === "ar" ? "إنارة ومنقذ" : short ? "Lit + lifeguard" : "Floodlit + lifeguard", tone: "cool" });
   if (v.close === undefined) out.push({ key: "late", icon: "ri-time-line", text: l === "ar" ? "٢٤ ساعة" : short ? "24 h" : "Open 24 hours", tone: "gold" });

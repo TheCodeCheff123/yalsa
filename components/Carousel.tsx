@@ -1,15 +1,16 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { catOf, directionsUrl, T, whatsappUrl } from "@/lib/copy";
+import { catOf, T, whatsappUrl } from "@/lib/copy";
 import type { Locale, Mode, Venue } from "@/lib/venues";
+import { placePath } from "@/lib/seo";
 import { Badges, StatusPill } from "./Badges";
 
 type Props = {
   venues: Venue[]; activeId: string | null; mode: Mode; locale: Locale; saved: string[];
-  onFocus: (id: string) => void; onOpen: (id: string) => void; onSave: (id: string) => void;
+  onFocus: (id: string) => void; onOpen: (id: string) => void; onSave: (id: string) => void; onGo: (id: string) => void;
 };
 
-export function Carousel({ venues, activeId, mode, locale, saved, onFocus, onOpen, onSave }: Props) {
+export function Carousel({ venues, activeId, mode, locale, saved, onFocus, onOpen, onSave, onGo }: Props) {
   const rail = useRef<HTMLUListElement>(null);
   const settle = useRef(0);
   const steering = useRef(false); // true while the rail moves because the map asked it to
@@ -51,7 +52,7 @@ export function Carousel({ venues, activeId, mode, locale, saved, onFocus, onOpe
           const isSaved = saved.includes(v.id);
           return (
             <li key={v.id} className={`card ${v.featured ? "card-gold" : ""} ${v.id === activeId ? "card-on" : ""}`} style={{ "--glow": v.glow, "--i": i } as React.CSSProperties}>
-              <button className="card-hit" onClick={() => onOpen(v.id)} aria-label={`${v.name[locale]}, ${T.details[locale]}`} onFocus={(e) => e.currentTarget.matches(":focus-visible") && onFocus(v.id)} />
+              <a className="card-hit" href={placePath(v, locale)} onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); onOpen(v.id); }} aria-label={`${v.name[locale]}, ${T.details[locale]}`} onFocus={(e) => e.currentTarget.matches(":focus-visible") && onFocus(v.id)}></a>
               <span className="card-art"><img src={`/art/${v.id}.webp`} alt="" loading={i < 3 ? "eager" : "lazy"} decoding="async" /></span>
               <div className="card-body">
                 <div className="card-meta">
@@ -63,7 +64,7 @@ export function Carousel({ venues, activeId, mode, locale, saved, onFocus, onOpe
               </div>
               <Badges v={v} locale={locale} short />
               <div className="card-actions">
-                <a href={directionsUrl(v)} target="_blank" rel="noreferrer" aria-label={`${T.navigate[locale]}, ${v.name[locale]}`} className="act"><i className="ri-navigation-line" />{T.navigate[locale]}</a>
+                <button onClick={() => onGo(v.id)} aria-label={`${T.navigate[locale]}, ${v.name[locale]}`} className="act"><i className="ri-navigation-line" />{T.navigate[locale]}</button>
                 <a href={whatsappUrl(v, locale)} target="_blank" rel="noreferrer" aria-label={`${T.share[locale]}, ${v.name[locale]}`} className="act act-wa"><i className="ri-whatsapp-line" />{T.shareShort[locale]}</a>
                 <button className="act act-icon" aria-pressed={isSaved} onClick={() => onSave(v.id)} aria-label={`${isSaved ? T.unsave[locale] : T.save[locale]}, ${v.name[locale]}`}><i className={isSaved ? "ri-bookmark-fill" : "ri-bookmark-line"} /></button>
               </div>

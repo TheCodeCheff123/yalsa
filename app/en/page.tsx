@@ -1,5 +1,14 @@
 import { App } from "@/components/App";
+import { jsonLd, siteData } from "@/lib/seo";
+import "leaflet/dist/leaflet.css";
+import "maplibre-gl/dist/maplibre-gl.css";
+import "remixicon/fonts/remixicon.css";
 
 export default function Page() {
-  return <App initialLocale="en" />;
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(siteData("en")) }} />
+      <App initialLocale="en" />
+    </>
+  );
 }

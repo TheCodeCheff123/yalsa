@@ -1,17 +1,22 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CATS, T } from "@/lib/copy";
-import { CITY_VIEW, MODES, statusAt, VENUES, type Category, type City, type Locale, type Mode } from "@/lib/venues";
+import { CITIES, CITY_VIEW, MODES, statusAt, VENUES, type Category, type City, type Locale, type Mode, type Venue } from "@/lib/venues";
 import { Carousel } from "./Carousel";
 import { Drawer } from "./Drawer";
 import { Intro } from "./Intro";
 import { LangSwitch } from "./LangSwitch";
 import { MapView } from "./MapView";
 import { Mark } from "./Mark";
+import { Trip, type TripView } from "./Trip";
 import { ThermalToggle } from "./ThermalToggle";
 
 type Filter = "all" | Category | "saved";
 const STORE = "yalsa.saved";
+
+// One array per venue, so the map does not redraw its pin on every step.
+const alone = new Map<string, Venue[]>();
+const ONLY = (v: Venue) => alone.get(v.id) ?? alone.set(v.id, [v]).get(v.id)!;
 
 export function App({ initialLocale }: { initialLocale: Locale }) {
   const [locale, setLang] = useState<Locale>(initialLocale);
@@ -24,10 +29,17 @@ export function App({ initialLocale }: { initialLocale: Locale }) {
   const [entered, setEntered] = useState(false);
   const [veil, setVeil] = useState(false);
   const [flight, setFlight] = useState(0);
+  const [tripId, setTrip] = useState<string | null>(null);
+  const [tripView, setTripView] = useState<TripView | null>(null);
+  const [follow, setFollow] = useState(false);
   const chips = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     try { const s = JSON.parse(localStorage.getItem(STORE) ?? "[]"); if (Array.isArray(s)) setSaved(s.filter((x) => VENUES.some((v) => v.id === x))); } catch {}
+    // A place page can hand over straight to the map: ?place=casato, with &go=1 to start navigating.
+    const q = new URLSearchParams(location.search), v = VENUES.find((x) => x.id === q.get("place")), c = CITIES.find((x) => CITY_VIEW[x].slug === q.get("city"));
+    if (v) { setCityState(v.city); setActive(v.id); if (q.has("go")) setTrip(v.id); else setOpen(v.id); } else if (c) setCityState(c);
+    if (v || c) history.replaceState(history.state, "", location.pathname);
     if ("serviceWorker" in navigator && process.env.NODE_ENV === "production") navigator.serviceWorker.register("/sw.js").catch(() => {});
   }, []);
 
@@ -76,17 +88,20 @@ export function App({ initialLocale }: { initialLocale: Locale }) {
     const v = venues[(openIndex + d + venues.length) % venues.length];
     setOpen(v.id); setActive(v.id);
   };
+  const going = VENUES.find((v) => v.id === tripId);
+  const go = (id: string) => { setOpen(null); setActive(id); setFollow(false); setTripView(null); setTrip(id); };
+  const endTrip = () => { setTrip(null); setTripView(null); };
   const pick = (id: string) => { setActive(id); setOpen(id); };
 
   return (
     <>
-      <main className="app" data-mode={mode} data-entered={entered} data-veil={veil} inert={!entered}>
-        <MapView venues={venues} city={city} mode={mode} locale={locale} activeId={activeId} open={!!openId} onPick={pick} />
+      <main className="app" data-mode={mode} data-entered={entered} data-veil={veil} data-trip-on={!!going} inert={!entered}>
+        <MapView venues={going ? ONLY(going) : venues} trip={going ? tripView : null} onPan={() => setFollow(false)} city={city} mode={mode} locale={locale} activeId={activeId} open={!!openId} onPick={pick} />
         <div className="sky" aria-hidden="true" />
         <div className="edges" aria-hidden="true" />
         {flight > 0 && <p className="city-title" key={flight} aria-hidden="true">{CITY_VIEW[city].name[locale]}</p>}
 
-        <div className="ui" inert={!!openId}>
+        <div className="ui" inert={!!openId || !!going}>
           <header className="topbar">
             <div className="brand glass"><Mark className="h-6" /><span>{T.brand[locale]}</span></div>
             <ThermalToggle mode={mode} setMode={changeMode} locale={locale} />
@@ -95,7 +110,7 @@ export function App({ initialLocale }: { initialLocale: Locale }) {
 
           <div className="tray" data-tray>
             {venues.length ? (
-              <Carousel venues={venues} activeId={activeId} mode={mode} locale={locale} saved={saved} onFocus={setActive} onOpen={pick} onSave={save} />
+              <Carousel venues={venues} activeId={activeId} mode={mode} locale={locale} saved={saved} onFocus={setActive} onOpen={pick} onSave={save} onGo={go} />
             ) : (
               <div className="empty glass">
                 <i className="ri-bookmark-line" aria-hidden="true" />
@@ -106,7 +121,7 @@ export function App({ initialLocale }: { initialLocale: Locale }) {
             <div className="dock glass">
               <div className="cities" role="group" aria-label={T.city[locale]}>
                 <span className="city-thumb" data-at={city} />
-                {(["DXB", "AUH"] as City[]).map((c) => <button key={c} aria-pressed={city === c} onClick={() => setCity(c)} aria-label={CITY_VIEW[c].name[locale]}>{c}</button>)}
+                {CITIES.map((c) => <button key={c} aria-pressed={city === c} onClick={() => setCity(c)} aria-label={CITY_VIEW[c].name[locale]}>{c}</button>)}
               </div>
               <div className="chips" ref={chips} role="group" aria-label={T.filters[locale]}>
                 <button className="chip" aria-pressed={filter === "all"} onClick={() => choose("all")}>{T.all[locale]}</button>
@@ -116,7 +131,8 @@ export function App({ initialLocale }: { initialLocale: Locale }) {
             </div>
           </div>
         </div>
-        {shown && openId && <Drawer v={shown} index={Math.max(0, openIndex)} total={Math.max(1, venues.length)} mode={mode} locale={locale} saved={saved.includes(shown.id)} onStep={step} onClose={() => setOpen(null)} onSave={() => save(shown.id)} />}
+        {shown && openId && <Drawer v={shown} index={Math.max(0, openIndex)} total={Math.max(1, venues.length)} mode={mode} locale={locale} saved={saved.includes(shown.id)} onStep={step} onClose={() => setOpen(null)} onSave={() => save(shown.id)} onGo={() => go(shown.id)} />}
+        {going && <Trip key={going.id} v={going} locale={locale} follow={follow} setFollow={setFollow} onView={setTripView} onClose={endTrip} />}
         <div className="veil" aria-hidden="true" />
       </main>
       <Intro locale={locale} setLocale={setLocale} onEnter={() => setEntered(true)} />

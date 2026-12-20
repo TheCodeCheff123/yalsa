@@ -1,7 +1,4 @@
 import { metadataFor, Shell } from "@/components/Shell";
-import "leaflet/dist/leaflet.css";
-import "maplibre-gl/dist/maplibre-gl.css";
-import "remixicon/fonts/remixicon.css";
 import "../globals.css";
 
 export { viewport } from "@/components/Shell";

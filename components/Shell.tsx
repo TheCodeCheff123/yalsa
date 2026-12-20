@@ -13,7 +13,7 @@ export const metadataFor = (l: Locale): Metadata => ({
   description: T.description[l],
   applicationName: T.brand[l],
   manifest: l === "ar" ? "/manifest.webmanifest" : "/manifest.en.webmanifest",
-  alternates: { canonical: l === "ar" ? "/" : "/en/", languages: { ar: "/", en: "/en/" } },
+  alternates: { canonical: l === "ar" ? "/" : "/en/", languages: { ar: "/", en: "/en/", "x-default": "/en/" } },
   appleWebApp: { capable: true, title: T.brand[l], statusBarStyle: "black-translucent" },
   formatDetection: { telephone: false },
   openGraph: { type: "website", siteName: T.brand[l], title: T.title[l], description: T.description[l], locale: l === "ar" ? "ar_AE" : "en_US" },
@@ -26,7 +26,7 @@ export function Shell({ locale, children }: { locale: Locale; children: React.Re
     <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} className={`${readex.variable} ${ruqaa.variable} ${playfair.variable}`} suppressHydrationWarning>
       <body>
         {/* People who already walked in this session go straight to the map. */}
-        <script dangerouslySetInnerHTML={{ __html: `try{if(sessionStorage.yalsaIn)document.documentElement.dataset.in="1"}catch(e){}` }} />
+        <script dangerouslySetInnerHTML={{ __html: `try{if(sessionStorage.yalsaIn||/[?&](place|city)=/.test(location.search))document.documentElement.dataset.in="1"}catch(e){}` }} />
         {children}
       </body>
     </html>

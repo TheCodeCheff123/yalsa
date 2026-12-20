@@ -1,12 +1,13 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { clock, directionsUrl, num, SOURCE, T, whatsappUrl } from "@/lib/copy";
+import { clock, num, SOURCE, T, whatsappUrl } from "@/lib/copy";
 import { MODES, routeMetres, type Locale, type Mode, type Venue } from "@/lib/venues";
+import { placePath } from "@/lib/seo";
 import { Badges, StatusPill } from "./Badges";
 
 type Props = {
   v: Venue; index: number; total: number; mode: Mode; locale: Locale; saved: boolean;
-  onStep: (d: number) => void; onClose: () => void; onSave: () => void;
+  onStep: (d: number) => void; onClose: () => void; onSave: () => void; onGo: () => void;
 };
 
 /** A day from noon to noon, so the night sits in the middle where it belongs. */
@@ -30,7 +31,7 @@ function NightLine({ v, mode, locale }: { v: Venue; mode: Mode; locale: Locale }
   );
 }
 
-export function Drawer({ v, index, total, mode, locale, saved, onStep, onClose, onSave }: Props) {
+export function Drawer({ v, index, total, mode, locale, saved, onStep, onClose, onSave, onGo }: Props) {
   const panel = useRef<HTMLDivElement>(null);
   const [closing, setClosing] = useState(false);
   const drag = useRef<{ y: number; t: number; dy: number } | null>(null);
@@ -109,7 +110,7 @@ export function Drawer({ v, index, total, mode, locale, saved, onStep, onClose, 
             <p className="drawer-line">{v.line[locale]}</p>
             {v.route && (
               <div className="walk">
-                <p><b>{num(metres, locale)}</b><span>{T.metres[locale]}</span></p>
+                <p><b>{num(metres, locale)}</b><span>{(v.openAir ? T.metresAir : T.metres)[locale]}</span></p>
                 <p><b>{num(Math.max(1, Math.round(metres / 75)), locale)}</b><span>{T.minutes[locale]}</span></p>
                 {v.indicative && <small>{T.indicative[locale]}</small>}
               </div>
@@ -122,10 +123,11 @@ export function Drawer({ v, index, total, mode, locale, saved, onStep, onClose, 
             </section>
             <section><h3>{T.parking[locale]}</h3><p>{v.parkingNote[locale]}</p></section>
             <section><h3>{T.tip[locale]}</h3><p>{v.tip[locale]}</p></section>
+            <a className="drawer-more" href={placePath(v, locale)}>{T.fullPage[locale]}</a>
           </div>
         </div>
         <footer className="drawer-foot">
-          <a className="btn-gold" href={directionsUrl(v)} target="_blank" rel="noreferrer"><i className="ri-navigation-fill" aria-hidden="true" />{T.navigate[locale]}</a>
+          <button className="btn-gold" onClick={onGo}><i className="ri-navigation-fill" aria-hidden="true" />{T.navigate[locale]}</button>
           <a className="btn-wa" href={whatsappUrl(v, locale)} target="_blank" rel="noreferrer" aria-label={T.share[locale]}><i className="ri-whatsapp-fill" aria-hidden="true" />{T.shareShort[locale]}</a>
           <button className="btn-save" aria-pressed={saved} onClick={onSave} aria-label={saved ? T.unsave[locale] : T.save[locale]}><i className={saved ? "ri-bookmark-fill" : "ri-bookmark-line"} /></button>
         </footer>

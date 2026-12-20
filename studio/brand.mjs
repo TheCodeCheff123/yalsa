@@ -1,6 +1,6 @@
-// Makes the tab icons and the two share images: `npm run brand`.
+// Makes the tab icons and a share image for every page: `npm run brand`.
 // Reads the fonts and artwork from a running site (default http://localhost:3018, see serve.mjs). Needs Google Chrome.
-import { writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { chromium } from "playwright-core";
 import sharp from "sharp";
@@ -44,8 +44,8 @@ const css = `
   .og:lang(ar) .t { font-size: 50px; top: 432px; }
   .og:lang(ar) .c { font-size: 28px; }`;
 const words = {
-  ar: ["(ar)", "يلسة", "بردك", "وسهرتك", "دبي وأبوظبي"],
-  en: ["en", "Yalsa", "Your cool,", "your night out", "Dubai and Abu Dhabi"],
+  ar: ["(ar)", "يلسة", "بردك", "وسهرتك", "دبي وأبوظبي والدوحة"],
+  en: ["en", "Yalsa", "Your cool,", "your night out", "Dubai, Abu Dhabi and Doha"],
 };
 const browser = await chromium.launch({ channel: "chrome" });
 await Promise.all(Object.entries(words).map(async ([l, [dir, w, lead, accent, cities]]) => {
@@ -60,5 +60,35 @@ await Promise.all(Object.entries(words).map(async ([l, [dir, w, lead, accent, ci
   const shot = await page.screenshot();
   await sharp(shot).jpeg({ quality: 88, mozjpeg: true, chromaSubsampling: "4:4:4" }).toFile(join(root, "app", dir, "opengraph-image.jpg"));
 }));
+
+/* ---------- one per inner page, read from the built pages so the words always match ---------- */
+const out = join(root, "public/og");
+mkdirSync(out, { recursive: true });
+const pages = [...readFileSync(join(root, "out/sitemap.xml"), "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname).filter((p) => p !== "/" && p !== "/en/");
+const inner = css + `
+  .og.in img { width: 1200px; height: 900px; top: -150px; }
+  .og.in i { background: linear-gradient(to top, #070b14 2%, rgb(7 11 20 / 0.78) 45%, rgb(7 11 20 / 0.25)); }
+  .og.in .box { position: absolute; inset: auto 300px 64px; display: grid; gap: 14px; }
+  .og.in p { position: static; }
+  .og.in .n { font-size: 74px; font-weight: 650; line-height: 1.12; letter-spacing: -0.035em; text-wrap: balance; }
+  .og.in .b { font-size: 30px; color: #ffcf80; line-height: 1.5; }
+  .og.in:lang(ar) .n { line-height: 1.4; font-size: 70px; }`;
+const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
+for (const p of pages) {
+  const en = p.startsWith("/en/"), l = en ? "en" : "ar", name = p.replace(/^\/en/, "").split("/").filter(Boolean).join("-");
+  await page.goto(site + p);
+  await page.addStyleTag({ content: inner });
+  await page.evaluate(async ({ l, brand }) => {
+    const city = !document.querySelector(".doc-hero") && document.querySelectorAll(".doc-trail li").length === 2;
+    const src = city ? "/art/intro.webp" : document.querySelector(".doc-hero img, .place img").getAttribute("src");
+    const box = Object.assign(document.createElement("div"), { className: "og in", lang: l, dir: l === "ar" ? "rtl" : "ltr" });
+    box.innerHTML = `<img src="${src}" alt=""><i></i><div class="box"><p class="n"></p><p class="b">${brand}</p></div>`;
+    box.querySelector(".n").textContent = document.querySelector("h1").textContent;
+    document.body.append(box);
+    await box.querySelector("img").decode();
+    await document.fonts.ready;
+  }, { l, brand: en ? "Yalsa" : "يلسة" });
+  await sharp(await page.screenshot()).jpeg({ quality: 82, mozjpeg: true }).toFile(join(out, `${l}-${name}.jpg`));
+}
 await browser.close();
 console.log("tab icons and share images done");
