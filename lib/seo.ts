@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CATS, SITE_URL, T } from "./copy";
+import { CATS, SITE_URL, T, weekText } from "./copy";
 import { CITIES, CITY_VIEW, VENUES, type Category, type City, type Locale, type Text, type Venue } from "./venues";
 
 /** Change this when venue facts change. It tells search engines when to look again. */
@@ -67,7 +67,7 @@ export function catWords(c: City, cat: Category): Words {
 export const placeWords = (v: Venue): Omit<Words, "intro"> & { description: Text } => ({
   h1: v.name,
   title: { en: `${v.name.en}, ${CITY_VIEW[v.city].name.en}: opening hours and parking`, ar: `${v.name.ar}: أوقات العمل والمواقف` },
-  description: { en: `${v.line.en} Hours: ${v.hours.en}. ${v.parkingNote.en}`, ar: `${v.line.ar} الأوقات: ${v.hours.ar}. ${v.parkingNote.ar}` },
+  description: { en: `${v.line.en} Hours: ${weekText(v, "en")}. ${v.parkingNote.en}`, ar: `${v.line.ar} الأوقات: ${weekText(v, "ar")}. ${v.parkingNote.ar}` },
 });
 
 export function pageMeta(l: Locale, parts: string[], title: Text, description: Text): Metadata {

@@ -66,7 +66,7 @@ export const T = {
   drive: { en: "Drive", ar: "بالسيارة" },
   walkMode: { en: "Walk", ar: "مشي" },
   tripStart: { en: "Start", ar: "ابدأ" },
-  tripFollowing: { en: "Following you", ar: "نتبعك" },
+  tripFollowing: { en: "Following", ar: "نتبعك" },
   tripCentre: { en: "Back to me", ar: "ارجع لموقعي" },
   tripSteps: { en: "Steps", ar: "الخطوات" },
   tripGoogle: { en: "Open in Google Maps", ar: "افتح في خرائط جوجل" },
@@ -148,4 +148,23 @@ export function whatsappUrl(v: Venue, l: Locale) {
     mapsUrl(v),
   ].join("\n");
   return `https://wa.me/?text=${encodeURIComponent(text)}`;
+}
+
+export const DAYS: Text[] = [["Sunday", "الأحد"], ["Monday", "الاثنين"], ["Tuesday", "الثلاثاء"], ["Wednesday", "الأربعاء"], ["Thursday", "الخميس"], ["Friday", "الجمعة"], ["Saturday", "السبت"]].map(([en, ar]) => ({ en, ar }));
+const ALL_DAY: Text = { en: "Open 24 hours", ar: "مفتوح ٢٤ ساعة" };
+
+/** One line per weekday. A venue that runs past a full day, like a 24-hour café with a Friday break, spills into the next morning. */
+export function weekLines(v: Venue, l: Locale): string[] | null {
+  return v.week?.map(([a, b], d) => {
+    const [pa, pb] = v.week![(d + 6) % 7], spill = pb - pa > 1440 ? `${clock(0, l)} – ${clock(pb, l)}${l === "ar" ? "، " : ", "}` : "";
+    return a === 0 && b >= 1440 ? ALL_DAY[l] : `${spill}${clock(a, l)} – ${clock(b, l)}`;
+  }) ?? null;
+}
+/** The whole week in one line, with equal neighbouring days joined. */
+export function weekText(v: Venue, l: Locale): string {
+  const lines = weekLines(v, l);
+  if (!lines || v.week!.some(([a, b]) => b - a > 1440) || new Set(lines).size === 1) return v.hours[l];
+  const runs: [number, number][] = [];
+  lines.forEach((t, d) => { const r = runs.at(-1); if (r && lines[r[1]] === t) r[1] = d; else runs.push([d, d]); });
+  return runs.map(([a, b]) => `${DAYS[a][l]}${b > a ? `${l === "ar" ? " إلى " : " to "}${DAYS[b][l]}` : ""} ${lines[a]}`).join(l === "ar" ? "، " : ", ");
 }

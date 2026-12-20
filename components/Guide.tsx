@@ -1,4 +1,4 @@
-import { badges, CATS, clock, directionsUrl, num, SOURCE, T, whatsappUrl } from "@/lib/copy";
+import { badges, CATS, DAYS, directionsUrl, num, SOURCE, T, weekLines, weekText, whatsappUrl } from "@/lib/copy";
 import { metresBetween, distanceText } from "@/lib/directions";
 import { catPath, catsIn, catWords, cityPath, cityWords, crumbData, jsonLd, listData, path, placeData, placePath, UPDATED, venuesIn, CAT_SLUG } from "@/lib/seo";
 import { CITIES, CITY_VIEW, routeMetres, type Category, type City, type Locale, type Text, type Venue } from "@/lib/venues";
@@ -25,9 +25,7 @@ const W = {
   unsure: { en: "Not confirmed", ar: "غير مؤكد" },
   checked: { en: "Last checked", ar: "آخر مراجعة" },
   art: { en: "The pictures are illustrations, not photos of the venues.", ar: "الصور رسومات فنية وليست صوراً للأماكن." },
-  allDay: { en: "Open 24 hours", ar: "مفتوح ٢٤ ساعة" },
 } satisfies Record<string, Text>;
-const DAYS: Text[] = [["Sunday", "الأحد"], ["Monday", "الاثنين"], ["Tuesday", "الثلاثاء"], ["Wednesday", "الأربعاء"], ["Thursday", "الخميس"], ["Friday", "الجمعة"], ["Saturday", "السبت"]].map(([en, ar]) => ({ en, ar }));
 type Crumb = { name: string; href: string };
 
 function Frame({ l, parts, crumbs, data, children }: { l: Locale; parts: string[]; crumbs: Crumb[]; data: object[]; children: React.ReactNode }) {
@@ -60,7 +58,7 @@ function Places({ venues, l, from }: { venues: Venue[]; l: Locale; from?: Venue 
           <div>
             <h3><a href={placePath(v, l)}>{v.name[l]}</a></h3>
             <p className="place-area">{from ? `${distanceText(metresBetween(from.at, v.at), l)} · ` : ""}{v.area[l]}</p>
-            <p className="place-hours">{v.hours[l]}</p>
+            <p className="place-hours">{weekText(v, l)}</p>
             <OpenNow id={v.id} locale={l} />
             {!from && <p className="place-line">{v.line[l]}</p>}
           </div>
@@ -109,7 +107,7 @@ export function CatGuide({ city, cat, l }: { city: City; cat: Category; l: Local
 export function PlaceGuide({ v, l }: { v: Venue; l: Locale }) {
   const view = CITY_VIEW[v.city], hasCat = catsIn(v.city).some((k) => k.id === v.cat), metres = routeMetres(v), ar = l === "ar";
   const near = venuesIn(v.city).filter((x) => x.id !== v.id).sort((a, b) => metresBetween(v.at, a.at) - metresBetween(v.at, b.at)).slice(0, 3);
-  const span = ([a, b]: [number, number]) => (b - a === 1440 && a === 0 ? W.allDay[l] : `${clock(a, l)} – ${clock(b, l)}`);
+  const week = weekLines(v, l), steady = !week || new Set(week).size === 1;
   return (
     <Frame l={l} parts={[view.slug, v.id]} data={[placeData(v, l)]}
       crumbs={[{ name: T.brand[l], href: path(l) }, { name: view.name[l], href: cityPath(v.city, l) }, ...(hasCat ? [{ name: CATS.find((c) => c.id === v.cat)!.name[l], href: catPath(v.city, v.cat, l) }] : []), { name: v.name[l], href: placePath(v, l) }]}>
@@ -121,7 +119,7 @@ export function PlaceGuide({ v, l }: { v: Venue; l: Locale }) {
         <div className="doc-lead">
           <p className="doc-state"><OpenNow id={v.id} locale={l} /></p>
           <p className="drawer-line">{v.line[l]}</p>
-          <ul className="badges">{badges(v, l).map((b) => <li key={b.key} className={`badge badge-${b.tone}`}>{b.text}</li>)}</ul>
+          <ul className="badges">{badges(v, l).filter((b) => steady || b.key !== "late").map((b) => <li key={b.key} className={`badge badge-${b.tone}`}>{b.text}</li>)}</ul>
           <div className="doc-acts">
             <a className="btn-gold" href={`${path(l)}?place=${v.id}&go=1`}>{T.navigate[l]}</a>
             <a className="doc-act" href={`${path(l)}?place=${v.id}`}>{W.onMap[l]}</a>
@@ -131,10 +129,10 @@ export function PlaceGuide({ v, l }: { v: Venue; l: Locale }) {
         </div>
         <section>
           <h2>{T.hours[l]}</h2>
-          <p>{v.hours[l]}</p>
-          {v.week && (
+          {steady && <p>{v.hours[l]}</p>}
+          {week && !steady && (
             <table><caption className="sr-only">{W.week[l]}</caption><thead className="sr-only"><tr><th scope="col">{W.day[l]}</th><th scope="col">{T.hours[l]}</th></tr></thead>
-              <tbody>{DAYS.map((d, i) => <tr key={d.en}><th scope="row">{d[l]}</th><td>{span(v.week![i])}</td></tr>)}</tbody></table>
+              <tbody>{DAYS.map((d, i) => <tr key={d.en}><th scope="row">{d[l]}</th><td>{week[i]}</td></tr>)}</tbody></table>
           )}
           <small>{SOURCE[v.source][l]}</small>
         </section>

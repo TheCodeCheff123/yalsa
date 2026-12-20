@@ -114,7 +114,7 @@ export function Trip({ v, locale, follow, setFollow, onView, onClose }: Props) {
             ? <button className="btn-gold" disabled={follow} onClick={() => setFollow(true)}><i className="ri-focus-3-line" aria-hidden="true" />{(follow ? T.tripFollowing : T.tripCentre)[locale]}</button>
             : <button className="btn-gold" onClick={() => { setGoing(true); setFollow(true); }}><i className="ri-navigation-fill" aria-hidden="true" />{T.tripStart[locale]}</button>)}
         {route && !shown && !arrived && <button className="act" aria-expanded={list} onClick={() => setList(!list)}><i className="ri-list-check" aria-hidden="true" />{T.tripSteps[locale]}</button>}
-        <a className="act" href={directionsUrl(v)} target="_blank" rel="noreferrer" aria-label={T.tripGoogle[locale]}><i className="ri-external-link-line" aria-hidden="true" />{T.tripGoogleShort[locale]}</a>
+        <a className={going && !arrived ? "act act-icon" : "act"} href={directionsUrl(v)} target="_blank" rel="noreferrer" aria-label={T.tripGoogle[locale]}><i className="ri-external-link-line" aria-hidden="true" />{(!going || arrived) && T.tripGoogleShort[locale]}</a>
       </footer>
       {route && !shown && <p className="trip-credit">{T.tripCredit[locale]} <a href="https://www.fossgis.de/arbeitsgruppen/osm-server/nutzungsbedingungen/" target="_blank" rel="noreferrer">OSRM, FOSSGIS</a> · <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noreferrer">{T.tripFix[locale]}</a></p>}
     </section>

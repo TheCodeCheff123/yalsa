@@ -60,9 +60,9 @@ export function timeText(s: number, l: Locale) {
 }
 
 const TURN: Record<string, [string, string, string]> = {
-  left: ["Turn left", "لف يسار", "ri-arrow-go-back-line"], right: ["Turn right", "لف يمين", "ri-arrow-go-forward-line"],
+  left: ["Turn left", "لف يسار", "ri-corner-up-left-line"], right: ["Turn right", "لف يمين", "ri-corner-up-right-line"],
   "slight left": ["Bear left", "خذ يسارك شوي", "ri-arrow-left-up-line"], "slight right": ["Bear right", "خذ يمينك شوي", "ri-arrow-right-up-line"],
-  "sharp left": ["Turn sharp left", "لف يسار بقوة", "ri-arrow-go-back-line"], "sharp right": ["Turn sharp right", "لف يمين بقوة", "ri-arrow-go-forward-line"],
+  "sharp left": ["Turn sharp left", "لف يسار بقوة", "ri-corner-up-left-line"], "sharp right": ["Turn sharp right", "لف يمين بقوة", "ri-corner-up-right-line"],
   uturn: ["Make a U-turn", "ارجع للخلف", "ri-arrow-go-back-line"], straight: ["Go straight", "كمّل سيدا", "ri-arrow-up-line"],
 };
 export function stepText(s: Step, l: Locale): { icon: string; text: string } {

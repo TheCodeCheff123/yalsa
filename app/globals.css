@@ -274,7 +274,7 @@ html[data-in] .intro { display: none; }
 .app[data-trip-on="true"] .ui { opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0s 0.3s; }
 .map .me { display: block; width: 26px; height: 26px; border-radius: 50%; background: var(--cyan); border: 4px solid #fff; box-shadow: 0 0 0 8px rgb(56 189 248 / 0.25), 0 2px 12px rgb(0 0 0 / 0.6); }
 .map .way { stroke-linecap: round; stroke-linejoin: round; }
-.trip { position: absolute; z-index: 1050; inset-inline: 12px; bottom: var(--safe-b); padding: 16px; border-radius: 28px; display: grid; gap: 12px; background: rgb(11 18 34 / 0.94); border-color: rgb(var(--glow) / 0.4); outline: none; animation: sheet 0.6s var(--soft); }
+.trip { position: absolute; z-index: 1050; inset-inline: 12px; bottom: var(--safe-b); padding: 16px; border-radius: 28px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; background: rgb(11 18 34 / 0.94); border-color: rgb(var(--glow) / 0.4); outline: none; animation: sheet 0.6s var(--soft); }
 .trip-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .trip-head small { color: var(--mute); font-size: 13px; }
 .trip-head h2 { font-size: 19px; font-weight: 600; line-height: 1.4; }
@@ -303,6 +303,7 @@ html[data-in] .intro { display: none; }
 .trip-foot .btn-gold { flex: 1.3; height: 50px; padding-inline: 12px; font-size: 15px; }
 .trip-foot .btn-gold:disabled { opacity: 0.55; cursor: default; }
 .trip-foot .act { height: 50px; padding-inline: 8px; }
+.trip-foot .act-icon { flex: 0 0 50px; }
 .trip-credit { font-size: 11px; color: var(--mute); text-align: center; }
 .trip-credit a { text-decoration: underline; text-underline-offset: 2px; }
 @media (min-width: 1024px) { .trip { inset-inline: auto 20px; bottom: 24px; width: 430px; } }
