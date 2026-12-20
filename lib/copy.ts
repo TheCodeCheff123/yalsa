@@ -3,19 +3,19 @@ import { statusAt, type Category, type Locale, type Mode, type Parking, type Sta
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3017";
 
 export const T = {
-  brand: { en: "Fayy", ar: "فَيّ" },
-  title: { en: "Fayy | Cool routes by day, long nights after", ar: "فَيّ | برد النهار وسهر الليل" },
+  brand: { en: "Yalsa", ar: "يلسة" },
+  title: { en: "Yalsa | Cool routes by day, long nights after", ar: "يلسة | برد النهار وسهر الليل" },
   description: {
     en: "Air-conditioned walks, floodlit night beaches, indoor padel and cafés open past midnight in Dubai and Abu Dhabi.",
     ar: "ممرات مكيّفة وشواطئ ليلية مضاءة وبادل داخلي ومقاهٍ تسهر بعد منتصف الليل في دبي وأبوظبي.",
   },
-  introLead: { en: "Your way is", ar: "دربك" },
-  introAccent: { en: "in the shade", ar: "في الفَيّ" },
+  introLead: { en: "Your cool,", ar: "بردك" },
+  introAccent: { en: "your night out", ar: "وسهرتك" },
   introBody: {
     en: "Cool walks, lit beaches and late karak across Dubai and Abu Dhabi.",
     ar: "ممرات باردة وشواطئ مضاءة وكرك آخر الليل، في دبي وأبوظبي.",
   },
-  introMeaning: { en: "Fayy is what Emiratis call the shade.", ar: "الفَيّ: الظل، بلهجة أهل الدار." },
+  introMeaning: { en: "A friendly gathering, the Emirati way.", ar: "اليلسة: لمّة الربع، بلهجة أهل الدار." },
   enter: { en: "Step inside", ar: "تفضّل" },
   saved: { en: "Saved", ar: "المحفوظة" },
   all: { en: "All", ar: "الكل" },

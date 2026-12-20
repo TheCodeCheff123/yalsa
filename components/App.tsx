@@ -11,7 +11,7 @@ import { Mark } from "./Mark";
 import { ThermalToggle } from "./ThermalToggle";
 
 type Filter = "all" | Category | "saved";
-const STORE = "fayy.saved";
+const STORE = "yalsa.saved";
 
 export function App({ initialLocale }: { initialLocale: Locale }) {
   const [locale, setLang] = useState<Locale>(initialLocale);

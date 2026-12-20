@@ -17,7 +17,7 @@ export function Intro({ locale, setLocale, onEnter }: { locale: Locale; setLocal
   const enter = () => {
     if (leaving) return;
     setLeaving(true);
-    try { sessionStorage.fayyIn = "1"; } catch {}
+    try { sessionStorage.yalsaIn = "1"; } catch {}
     onEnter();
     setTimeout(() => setGone(true), matchMedia("(prefers-reduced-motion: reduce)").matches ? 350 : 2000);
   };

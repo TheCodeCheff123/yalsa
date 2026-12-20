@@ -1,8 +1,8 @@
 // Keeps the app shell and artwork on the phone. Pages come from the network first, so updates show at once.
 // Map tiles are left to the browser's own cache.
-const CACHE = "fayy-v1";
+const CACHE = "yalsa-v1";
 self.addEventListener("install", (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["/", "/en/"]))); });
-self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x.startsWith("fayy-") && x !== CACHE).map((x) => caches.delete(x)))).then(() => self.clients.claim())));
+self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => /^(fayy|liwan|yalsa)-/.test(x) && x !== CACHE).map((x) => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== location.origin) return;

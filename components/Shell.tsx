@@ -25,7 +25,7 @@ export function Shell({ locale, children }: { locale: Locale; children: React.Re
     <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} className={`${readex.variable} ${ruqaa.variable} ${playfair.variable}`} suppressHydrationWarning>
       <body>
         {/* People who already walked in this session go straight to the map. */}
-        <script dangerouslySetInnerHTML={{ __html: `try{if(sessionStorage.fayyIn)document.documentElement.dataset.in="1"}catch(e){}` }} />
+        <script dangerouslySetInnerHTML={{ __html: `try{if(sessionStorage.yalsaIn)document.documentElement.dataset.in="1"}catch(e){}` }} />
         {children}
       </body>
     </html>

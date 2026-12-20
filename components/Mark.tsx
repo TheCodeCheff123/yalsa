@@ -1,4 +1,4 @@
-/** An arch, and under it the two dots of the yāʾ in فَيّ. */
+/** An arch, and under it the two dots of the yāʾ in يلسة. */
 export function Mark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 48 56" className={className} aria-hidden="true" fill="none">

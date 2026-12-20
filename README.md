@@ -1,6 +1,6 @@
-# Fayy · فَيّ
+# Yalsa · يلسة
 
-A mobile-first guide to cool walks, night beaches, indoor padel and late cafés in Dubai and Abu Dhabi. Arabic opens at `/`, English at `/en/`. *Fayy* (الفَيّ) is the Emirati word for shade.
+A mobile-first guide to cool walks, night beaches, indoor padel and late cafés in Dubai and Abu Dhabi. Arabic opens at `/`, English at `/en/`. *Yalsa* (يلسة) is how Emiratis say *jalsa*, a friendly gathering.
 
 ```bash
 npm install
