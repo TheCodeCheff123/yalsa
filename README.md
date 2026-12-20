@@ -8,14 +8,14 @@ npm run dev     # http://localhost:3000
 npm run build   # static site in out/
 ```
 
-Set `NEXT_PUBLIC_SITE_URL` to the live address before building.
+Set `NEXT_PUBLIC_SITE_URL` to the live address before building, such as `NEXT_PUBLIC_SITE_URL=https://example.com npm run build`. Without it, links shared on WhatsApp and social apps show no picture.
 
 ## Where things are
 
 - `lib/venues.ts`: the 16 venues, routes, hours and the two heat modes.
 - `lib/copy.ts`: every label in both languages, the comfort badges and the WhatsApp message.
 - `lib/mapStyle.ts`: the map's night and midday colours. Tiles come from OpenFreeMap, which needs no key. CARTO's Dark Matter tiles now do.
-- `studio/`: the artwork, path-traced from `scene.frag`. `npm run art -- --preview filli` makes a quick draft; `npm run art` renders the full set and needs Google Chrome.
+- `studio/`: the artwork, path-traced from `scene.frag`. `npm run art -- --preview filli` makes a quick draft; `npm run art` renders the full set and needs Google Chrome. `npm run brand` remakes the tab icons and the two share images from a running copy of the site (`node studio/serve.mjs 3018`).
 
 ## Before launch
 

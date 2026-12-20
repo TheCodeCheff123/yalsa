@@ -10,7 +10,8 @@
     "prebuild": "npm run mapworker",
     "build": "next build",
     "typecheck": "tsc --noEmit",
-    "art": "node studio/render.mjs"
+    "art": "node studio/render.mjs",
+    "brand": "node studio/brand.mjs"
   },
   "dependencies": {
     "@maplibre/maplibre-gl-leaflet": "^0.1.4",

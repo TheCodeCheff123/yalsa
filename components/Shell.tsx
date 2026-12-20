@@ -17,6 +17,7 @@ export const metadataFor = (l: Locale): Metadata => ({
   appleWebApp: { capable: true, title: T.brand[l], statusBarStyle: "black-translucent" },
   formatDetection: { telephone: false },
   openGraph: { type: "website", siteName: T.brand[l], title: T.title[l], description: T.description[l], locale: l === "ar" ? "ar_AE" : "en_US" },
+  twitter: { card: "summary_large_image" },
 });
 export const viewport: Viewport = { themeColor: "#070B14", width: "device-width", initialScale: 1, viewportFit: "cover" };
 
