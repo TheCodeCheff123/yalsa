@@ -1,0 +1,35 @@
+{
+  "name": "fayy",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "mapworker": "node -e \"const f=require('fs'),d='node_modules/maplibre-gl/dist/';f.mkdirSync('public/maplibre',{recursive:true});for(const n of['maplibre-gl-worker.mjs'])f.copyFileSync(d+n,'public/maplibre/'+n)\"",
+    "predev": "npm run mapworker",
+    "dev": "next dev",
+    "prebuild": "npm run mapworker",
+    "build": "next build",
+    "typecheck": "tsc --noEmit",
+    "art": "node studio/render.mjs"
+  },
+  "dependencies": {
+    "@maplibre/maplibre-gl-leaflet": "^0.1.4",
+    "leaflet": "^1.9.4",
+    "maplibre-gl": "^6.23.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remixicon": "^4.9.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/leaflet": "^1.9.23",
+    "@types/node": "^20.19.43",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "playwright-core": "^1.66.1",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3"
+  }
+}
