@@ -1,6 +1,6 @@
 import { statusAt, type Category, type Locale, type Mode, type Parking, type Status, type Text, type Venue, MODES } from "./venues";
 
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3017";
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.NODE_ENV === "production" ? "https://yalsa.pages.dev" : "http://localhost:3017");
 
 export const T = {
   brand: { en: "Yalsa", ar: "يلسة" },

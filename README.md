@@ -8,7 +8,7 @@ npm run dev     # http://localhost:3000
 npm run build   # static site in out/
 ```
 
-Set `NEXT_PUBLIC_SITE_URL` to the live address before building, such as `NEXT_PUBLIC_SITE_URL=https://example.com npm run build`. Without it, shared links show no picture, and the sitemap and canonical links point at localhost, so Google cannot use them.
+Builds use `https://yalsa.pages.dev` for the sitemap, canonical links and share pictures. If the site moves to another address, set `NEXT_PUBLIC_SITE_URL` before building, such as `NEXT_PUBLIC_SITE_URL=https://example.com npm run build`, or change the default in `lib/copy.ts`.
 
 ## Where things are
 

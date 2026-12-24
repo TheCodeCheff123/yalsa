@@ -9,6 +9,7 @@ const playfair = Playfair_Display({ subsets: ["latin"], style: ["italic"], varia
 
 export const metadataFor = (l: Locale): Metadata => ({
   metadataBase: new URL(SITE_URL),
+  verification: { google: "fho5tzrxIFQPwJbDwx3ayFGGukvCyl3lPgxpUO_NU3k" },
   title: T.title[l],
   description: T.description[l],
   applicationName: T.brand[l],
