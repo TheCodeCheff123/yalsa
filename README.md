@@ -14,7 +14,8 @@ Builds use `https://yalsa.pages.dev` for the sitemap, canonical links and share 
 
 - `lib/venues.ts`: the 23 venues, routes, hours and the two heat modes. `week` holds the real hours behind "open now" on the pages.
 - `lib/copy.ts`: every label in both languages, the comfort badges and the WhatsApp message.
-- `lib/seo.ts`: page addresses, titles, descriptions and structured data. Change `UPDATED` when venue facts change.
+- `lib/seo.ts`: page addresses, titles, descriptions and structured data. Change `UPDATED` when venue facts change and `REVISED` when the wording of the pages does.
+- `lib/answers.ts`: the common questions on city and category pages, answered from `venues.ts`.
 - `components/Guide.tsx`: the city, category and place pages, such as `/dubai/`, `/en/dubai/night-beaches/` and `/doha/karaki/`.
 - `lib/directions.ts` and `components/Trip.tsx`: navigation inside the app.
 - `lib/mapStyle.ts`: the map's night and midday colours. Tiles come from OpenFreeMap, which needs no key. CARTO's Dark Matter tiles now do.

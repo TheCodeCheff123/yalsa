@@ -9,6 +9,8 @@ const playfair = Playfair_Display({ subsets: ["latin"], style: ["italic"], varia
 
 export const metadataFor = (l: Locale): Metadata => ({
   metadataBase: new URL(SITE_URL),
+  // Let Google show large pictures and full-length snippets in its results.
+  robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
   verification: { google: "fho5tzrxIFQPwJbDwx3ayFGGukvCyl3lPgxpUO_NU3k" },
   title: T.title[l],
   description: T.description[l],
@@ -17,7 +19,7 @@ export const metadataFor = (l: Locale): Metadata => ({
   alternates: { canonical: l === "ar" ? "/" : "/en/", languages: { ar: "/", en: "/en/", "x-default": "/en/" } },
   appleWebApp: { capable: true, title: T.brand[l], statusBarStyle: "black-translucent" },
   formatDetection: { telephone: false },
-  openGraph: { type: "website", siteName: T.brand[l], title: T.title[l], description: T.description[l], locale: l === "ar" ? "ar_AE" : "en_US" },
+  openGraph: { type: "website", siteName: T.brand[l], title: T.title[l], description: T.description[l], url: l === "ar" ? "/" : "/en/", locale: l === "ar" ? "ar_AE" : "en_US", alternateLocale: l === "ar" ? "en_US" : "ar_AE" },
   twitter: { card: "summary_large_image" },
 });
 export const viewport: Viewport = { themeColor: "#070B14", width: "device-width", initialScale: 1, viewportFit: "cover" };

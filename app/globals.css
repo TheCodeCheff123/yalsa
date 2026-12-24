@@ -362,6 +362,10 @@ html[lang="en"] .doc h1 { letter-spacing: -0.035em; line-height: 1.1; }
 .doc-head p { font-size: 17px; color: rgb(244 237 225 / 0.82); text-wrap: pretty; }
 .doc section { padding-top: 40px; }
 .doc h2 { font-size: 23px; font-weight: 600; line-height: 1.4; margin-bottom: 10px; }
+.doc-asked { max-width: 46rem; }
+.doc-asked > div { padding-block: 16px; border-top: 1px solid var(--line); }
+.doc-asked h3 { font-size: 17px; font-weight: 600; margin-bottom: 4px; }
+.doc-asked p { color: rgb(244 237 225 / 0.82); text-wrap: pretty; }
 .doc small { display: block; margin-top: 10px; font-size: 13px; color: var(--mute); }
 .places { display: grid; gap: 2px; }
 .place { position: relative; display: flex; gap: 16px; padding-block: 16px; border-top: 1px solid var(--line); }
